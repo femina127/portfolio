@@ -69,7 +69,7 @@ function hero() {
   return `<section class="hero" id="top" aria-labelledby="top-title" data-span="0">
     <div class="wrap">
       <div class="hero-top">
-        <p class="req mono" data-req><span class="req-m">GET</span> <span class="req-p">/femina-suma</span> <span class="req-v">HTTP/1.1</span></p>
+        <p class="req mono" data-req><span class="req-m">GET</span> <span class="req-p">/femina-suma</span> <span class="req-v">HTTP/2</span> <span class="req-tls" title="Served over HTTPS: HTTP/2 on TLS 1.3, with HSTS">${icons.lock(12)}<span>TLS 1.3</span></span></p>
         <ol class="hero-pipe mono js-only" aria-hidden="true" data-hero-pipe>${list(PIPE, (p) => `<li>${p}</li>`)}</ol>
       </div>
       <h1 class="hero-h" id="top-title">
@@ -93,7 +93,7 @@ function hero() {
           </div>
         </div>
         <div class="resp mono" data-resp>
-          <p class="resp-status"><span class="resp-v">HTTP/1.1</span> <strong data-status>200 OK</strong></p>
+          <p class="resp-status"><span class="resp-v">HTTP/2</span> <strong data-status>200 OK</strong></p>
           <dl class="resp-h">
             ${list(headers, ([k, v]) => `<div><dt>${esc(k)}:</dt><dd>${v}</dd></div>`)}
           </dl>
@@ -295,7 +295,7 @@ function pathSection() {
 function siteFooter({ top, year }) {
   return `<footer class="site-footer" data-footer>
     <p class="ft-line mono"><span class="ft-m">GET</span><span>/femina-suma</span><span class="ft-trace" aria-hidden="true"><i data-ft-trace></i></span><span class="ft-done" data-ft-done>request complete</span></p>
-    <p class="ft-status" aria-hidden="true"><span class="ft-v mono">HTTP/1.1</span><span class="ft-code" data-ft-code>200 <em>OK</em></span></p>
+    <p class="ft-status" aria-hidden="true"><span class="ft-v mono">HTTP/2 · TLS 1.3</span><span class="ft-code" data-ft-code>200 <em>OK</em></span></p>
     <div class="ft-bar mono">
       <span class="ft-copy">© ${year} ${esc(profile.name)}</span>
       <a class="to-top" href="${top}">Back to the top ${icons.arrowUp(14)}</a>

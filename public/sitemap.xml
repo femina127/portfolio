@@ -1,39 +1,38 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Placeholder domain (.example is reserved). Replace it with the real domain before deploying. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://femina-suma.example/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <loc>https://femina-suma.vercel.app/</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://femina-suma.example/projects/desiticketwala/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <loc>https://femina-suma.vercel.app/projects/desiticketwala/</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://femina-suma.example/projects/school-erp/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <loc>https://femina-suma.vercel.app/projects/school-erp/</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://femina-suma.example/projects/codexp/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <loc>https://femina-suma.vercel.app/projects/codexp/</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://femina-suma.example/projects/servify/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <loc>https://femina-suma.vercel.app/projects/servify/</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://femina-suma.example/projects/package-builder/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <loc>https://femina-suma.vercel.app/projects/package-builder/</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

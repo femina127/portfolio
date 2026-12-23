@@ -10,3 +10,6 @@ resume/private.json
 # OS and editor noise
 .DS_Store
 *.log
+
+# Temporary file written by og/build.mjs
+og/.card.build.html

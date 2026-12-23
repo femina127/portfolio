@@ -1,5 +1,4 @@
-# Local build. When this site gets a real domain, replace the placeholder below.
 User-agent: *
 Allow: /
 
-Sitemap: https://femina-suma.example/sitemap.xml
+Sitemap: https://femina-suma.vercel.app/sitemap.xml

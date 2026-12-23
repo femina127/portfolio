@@ -23,6 +23,7 @@ export const icons = {
   download: (s) => svg('<path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/>', s),
   copy: (s) => svg('<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/>', s),
   check: (s) => svg('<path d="m5 12 5 5 9-10"/>', s),
+  lock: (s) => svg('<rect x="5" y="10.5" width="14" height="10" rx="2.2"/><path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0v3"/>', s),
   close: (s) => svg('<path d="M6 6l12 12"/><path d="M18 6 6 18"/>', s),
   menu: (s) => svg('<path d="M4 8h16"/><path d="M4 16h16"/>', s),
   expand: (s) => svg('<path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/>', s),

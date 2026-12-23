@@ -25,7 +25,7 @@ Both servers listen on `127.0.0.1` only, so they aren't exposed to your network.
 
 ## How the site is organised
 
-**The concept: Trace.** The site is one HTTP request travelling through her system. It opens with a loading screen that runs the request (`GET /femina-suma`, dns → tcp → tls → ttfb, then `200 OK`), and the hero answers it. Every section is a *span* in the trace, and a trace rail on the left shows where you are. The metaphor fits a full-stack engineer: a request travels from the interface through the API to the database and back.
+**The concept: Trace.** The site is one HTTP request travelling through her system. It opens with a loading screen that runs the request (`GET /femina-suma`, dns → tcp → tls → ttfb, then `200 OK`), and the hero answers it. The protocol shown is `HTTP/2` with a TLS 1.3 badge, which is what the live site really serves: HTTPS is HTTP carried over TLS, so the version line reads `HTTP/2`, never "HTTPS/2". Every section is a *span* in the trace, and a trace rail on the left shows where you are. The metaphor fits a full-stack engineer: a request travels from the interface through the API to the database and back.
 
 **The home page is a hook, not a CV.** Each project appears exactly once on it, as one card in the work run. Everything else about a project lives on its own page. Nothing on the home page repeats.
 
@@ -61,7 +61,11 @@ One page per project: `desiticketwala`, `school-erp`, `codexp`, `servify`, `pack
 ### On every page
 
 - **30-second summary:** a dialog styled as a response card. A real 30-second timer runs while you read; the name sets in, four proof tiles each lead with a verified fact and link to their case study, and the six layers fill in turn. There is one button for it per screen: the header pill (from 1181px, where it shows its label), the hero button below that width, and the menu on phones.
-- **Footer:** where the request completes: `GET /femina-suma` with a trace line, a large outlined `HTTP/1.1 200 OK` that fills in as you reach the end of the page, then the copyright and "Back to the top". It deliberately repeats nothing from the page (no case-study list, nav or name block).
+- **Footer:** where the request completes: `GET /femina-suma` with a trace line, a large outlined `200 OK` (labelled `HTTP/2 · TLS 1.3`) that fills in as you reach the end of the page, then the copyright and "Back to the top". It deliberately repeats nothing from the page (no case-study list, nav or name block).
+
+### 404 (`/404.html`)
+
+The host serves `404.html` for any path that does not exist, at whatever depth was asked for, so its asset URLs are absolute (the build rewrites them) and every link on it starts with `/`. It keeps the Trace concept: `GET <the path you asked for>`, a large outlined `404 Not Found` that fills in, and a waterfall of the real timings of that very request (dns, tcp, tls, then the route that matched nothing), read from the Navigation Timing API, with the protocol it actually used. A route table lists every path that does resolve, and a near miss (`/projects/servfy`, `/sch`, `/resume`) gets a "did you mean". It has no loading screen and is `noindex`. Rendered by `src/render/notfound.js`; behaviour in `src/js/notfound.js`. `npm run dev` and `npm run preview` answer missing paths the same way (status 404, and `/projects/<id>` redirected to `/projects/<id>/`), through the `serveNotFound` plugin in `vite.config.js`; try http://127.0.0.1:5173/anything.
 
 ## Edit the content
 
@@ -130,15 +134,19 @@ Case-study screenshots live in `public/work/<project>/` and are listed in a proj
 portfolio/
 ├── index.html            # document shell: loading screen, critical CSS, SEO meta, placeholders
 ├── projects/<id>/index.html   # one stub per case study; filled from index.html at build time
-├── vite.config.js        # render-site plugin (expands the stubs, renders each page) and the six inputs
+├── 404.html              # stub for the 404 page; filled from index.html at build time
+├── vite.config.js        # render-site plugin (expands the stubs, renders each page) and the seven inputs
+├── vercel.json           # security headers and asset caching on Vercel
+├── og/                   # the link-preview card (card.html) and its build (build.mjs → npm run og)
 ├── public/               # copied as-is: favicon, social image, robots.txt, sitemap.xml, screenshots, résumé PDF
 ├── resume/               # résumé source (resume.html) and its PDF build (build.mjs → npm run resume)
 └── src/
     ├── content/          # all copy and data (edit these)
     ├── render/
-    │   ├── site.js       # entry: renders a page by name ('home' or a project id)
+    │   ├── site.js       # entry: renders a page by name ('home', '404' or a project id)
     │   ├── home.js       # the home page: hero, stack, work run, AI × Engineering, path, contact, footer
     │   ├── project.js    # a case-study page
+    │   ├── notfound.js   # the 404 page
     │   ├── parts.js      # shared: header, 30-second summary, lightbox, JSON-LD
     │   ├── diagram.js    # architecture diagrams
     │   ├── viz.js        # the failure scenes
@@ -149,13 +157,15 @@ portfolio/
     │   ├── main.css, chapters.css, theme.css, site.css   # base, components and the Trace design system
     │   ├── home.css      # stack tower, work cards, staircase
     │   ├── project.css   # case-study pages
-    │   └── summary.css   # the 30-second summary and the footer
+    │   ├── summary.css   # the 30-second summary and the footer
+    │   └── notfound.css  # the 404 page
     └── js/
         ├── main.js       # entry: starts each module independently
         ├── loader.js     # the loading screen; pageReady resolves when it lifts
         ├── site.js       # home motion: hero, stack, work run and incidents, rail, headings, equation, git graph, path, contact, footer
         ├── replay.js     # entrances that play whenever a block comes into view, either direction
         ├── project.js    # case-study motion
+        ├── notfound.js   # 404: the requested path, real request timings, "did you mean"
         ├── tldr.js       # the 30-second summary's motion and timer
         ├── split.js      # word and character splitting
         ├── motion.js     # GSAP plugins, header theme, scene timelines
@@ -214,9 +224,14 @@ Triggers inside a pinned section declare it (`pinnedContainer`), so positions st
 
 ## SEO
 
-- `index.html` has the title, description, keywords, robots and Open Graph / Twitter meta. Project pages get their own title and description at build time. The social image (`public/og-image.jpg`) is a 1200×630 shot of the hero.
+- `index.html` has the title, description, keywords, robots and Open Graph / Twitter meta. Project pages get their own title and description at build time. Every page has an absolute canonical URL and `og:url` on `https://femina-suma.vercel.app/`.
+- **Link previews:** the social image (`public/og-image.jpg`, 1200×630) is the hero as a card. Its source is `og/card.html` (the track record comes from `src/content/profile.js`); rebuild it with `npm run og`. `og:image` is an absolute URL with a version (`?v=2`): bump it whenever the image changes, because LinkedIn, WhatsApp and Slack cache previews by URL. To refresh a preview that is already cached, run the URL through LinkedIn's Post Inspector (LinkedIn) or Facebook's Sharing Debugger (Facebook); WhatsApp has no refresh tool, so share a fresh URL such as `/?v=2` there.
 - `renderJsonLd()` in `src/render/parts.js` adds `Person` structured data on the home page and `CreativeWork` on each case study.
-- `public/robots.txt` and `public/sitemap.xml` use the placeholder domain `femina-suma.example`. Replace it with the real domain before deploying.
+- `public/robots.txt` and `public/sitemap.xml` point at `https://femina-suma.vercel.app/`. Update both (and the canonical URLs in `index.html` and `vite.config.js`) if the domain changes.
+
+## Hosting and security
+
+Hosted on Vercel from this repository. Vercel serves the site only over HTTPS: HTTP/2 on TLS 1.3, with HSTS (`max-age=63072000; includeSubDomains; preload`), and redirects `http://` to `https://`. `vercel.json` adds the usual hardening headers (`X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options` and `frame-ancestors`, `Cross-Origin-Opener-Policy`, `Permissions-Policy`) and a one-year immutable cache for the hashed files in `/assets/`.
 
 ## Privacy
 

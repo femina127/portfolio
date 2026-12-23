@@ -9,6 +9,7 @@ import { initDiagrams } from './flow.js';
 import { initHeaderTheme } from './motion.js';
 import { initSite } from './site.js';
 import { initProject } from './project.js';
+import { initNotFound } from './notfound.js';
 import { initTheme } from './theme.js';
 import { initLoader } from './loader.js';
 
@@ -25,6 +26,7 @@ const modules = [
   initCopy,
   initSite,
   initProject,
+  initNotFound,
   initHeaderTheme,
   initLoader,
 ];
