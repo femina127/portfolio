@@ -12,6 +12,7 @@ import { initProject } from './project.js';
 import { initNotFound } from './notfound.js';
 import { initTheme } from './theme.js';
 import { initLoader } from './loader.js';
+import { initDeepLink } from './deeplink.js';
 
 const modules = [
   initTheme,
@@ -28,6 +29,7 @@ const modules = [
   initProject,
   initNotFound,
   initHeaderTheme,
+  initDeepLink,
   initLoader,
 ];
 

@@ -1,7 +1,7 @@
 // Interface behaviour: header, navigation, rail, menu, dialogs, the expertise
 // matrix and copy-to-clipboard.
 
-import { $, $$, onScroll } from './dom.js';
+import { $, $$, onScroll, reducedMotion } from './dom.js';
 import { playSummary, stopSummary } from './tldr.js';
 
 export function initHeader() {
@@ -13,6 +13,17 @@ export function initHeader() {
     header.classList.toggle('is-scrolled', y > 12);
     const max = document.documentElement.scrollHeight - window.innerHeight;
     bar?.style.setProperty('--progress', max > 0 ? Math.min(1, y / max).toFixed(4) : '0');
+  });
+
+  // The logo links to the home page. On another page that is a normal link;
+  // on the home page itself it scrolls back to the top and leaves the address
+  // clean (no #top, and no leftover #work from an earlier jump).
+  const brand = $('.brand', header);
+  brand?.addEventListener('click', (e) => {
+    if (new URL(brand.href).pathname !== location.pathname) return;
+    e.preventDefault();
+    if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+    window.scrollTo({ top: 0, behavior: reducedMotion.matches ? 'auto' : 'smooth' });
   });
 }
 

@@ -36,7 +36,7 @@ export function channels() {
 export function header({ base = '' } = {}) {
   return `<header class="site-header" data-header>
     <div class="container header-inner">
-      <a class="brand" href="${base}#top" aria-label="${esc(profile.name)} — back to top">
+      <a class="brand" href="${base || './'}" aria-label="${esc(profile.name)} — home">
         <span class="brand-mark" aria-hidden="true">${MONOGRAM}</span>
         <span class="brand-text"><span class="brand-name">${esc(profile.name)}</span><span class="brand-role">${esc(profile.role)}</span></span>
       </a>

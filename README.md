@@ -161,6 +161,7 @@ portfolio/
     │   └── notfound.css  # the 404 page
     └── js/
         ├── main.js       # entry: starts each module independently
+        ├── deeplink.js   # links to a section from another page land on it once the page has settled
         ├── loader.js     # the loading screen; pageReady resolves when it lifts
         ├── site.js       # home motion: hero, stack, work run and incidents, rail, headings, path, contact, footer
         ├── replay.js     # entrances that play whenever a block comes into view, either direction
@@ -206,6 +207,8 @@ GSAP drives everything. There are two kinds of motion, and both work in either s
 - **Theme switch:** a circle reveal from the button (View Transitions API), with an instant swap as fallback.
 
 Triggers inside a pinned section declare it (`pinnedContainer`), so positions stay right when the page is refreshed, resized or opened with a deep link below a pin. GSAP only adds a pin's length to triggers that *start* during the pin, so an entrance that starts before its section pins and leaves after it needs its end counted from the pin's end.
+
+Links to a section from another page (a case study's "Work" or "Experience", or `/projects/school-erp/#built` from the home page) land on that section once the page has settled (`src/js/deeplink.js`). The browser's own jump happens before the pins add their length, so the section is landed on again after each refresh until the visitor scrolls; a reload keeps the browser's remembered position. The logo always links to `/` with no hash, and on the home page it scrolls back to the top and clears the hash.
 
 ## Theme and icon
 
