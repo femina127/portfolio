@@ -1,0 +1,13 @@
+/* Every stylesheet, linked from index.html so it is render-blocking:
+   the page never paints unstyled (in dev, CSS imported from JS arrived late). */
+@import '@fontsource-variable/inter/index.css';
+@import '@fontsource-variable/fraunces/opsz.css';
+@import '@fontsource-variable/fraunces/opsz-italic.css';
+@import '@fontsource-variable/jetbrains-mono/index.css';
+@import './main.css';
+@import './chapters.css';
+@import './theme.css';
+@import './site.css';
+@import './home.css';
+@import './project.css';
+@import './summary.css';

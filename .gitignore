@@ -1,0 +1,12 @@
+# Dependencies and build output
+node_modules/
+dist/
+
+# Private résumé copies (they carry the phone number). Only root-level PDFs are
+# ignored: the public résumé in public/ has no phone number and is published.
+/*.pdf
+resume/private.json
+
+# OS and editor noise
+.DS_Store
+*.log

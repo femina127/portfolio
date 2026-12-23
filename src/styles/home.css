@@ -1,0 +1,915 @@
+/* Home page (concise): stack tower, work cards with incidents, career staircase.
+   Builds on site.css tokens (--paper, --card, --ink*, --accent, --sea, --case). */
+
+/* ---------------------------------------------------------------- hero */
+
+.hero-cta .btn--ghost svg {
+  margin-right: 2px;
+}
+
+.hero-scroll {
+  position: absolute;
+  left: 50%;
+  bottom: 22px;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: var(--ink-3);
+  font-size: 0.64rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  transform: translateX(-50%);
+}
+
+.hero-scroll i {
+  position: relative;
+  width: 1px;
+  height: 38px;
+  overflow: hidden;
+  background: var(--rule-2);
+}
+
+.hero-scroll i::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--accent);
+  animation: hs-drop 1.8s cubic-bezier(0.7, 0, 0.3, 1) infinite;
+}
+
+@keyframes hs-drop {
+  0% { transform: translateY(-100%); }
+  60%, 100% { transform: translateY(100%); }
+}
+
+/* ---------------------------------------------------------------- 01 stack */
+
+.sec--stack {
+  display: flex;
+  align-items: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding-block: calc(var(--header-h, 72px) + 20px) 28px;
+}
+
+.stk {
+  --resp: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
+  gap: clamp(32px, 5vw, 80px);
+  align-items: center;
+}
+
+.stk-lede {
+  margin-top: 22px;
+  max-width: 34ch;
+  color: var(--ink-2);
+  font-size: clamp(1.02rem, 0.95rem + 0.3vw, 1.18rem);
+  line-height: 1.6;
+}
+
+
+
+
+.stk-tower {
+  position: relative;
+  padding: 18px 20px 18px 52px;
+  border: 1px solid var(--rule);
+  border-radius: 26px;
+  background:
+    radial-gradient(var(--dots) 1px, transparent 1px) 0 0 / 16px 16px,
+    var(--card);
+  box-shadow: 0 50px 90px -70px var(--shadow-c);
+}
+
+.stk-h {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+  color: var(--ink-3);
+  font-size: 0.68rem;
+}
+
+.stk-h b {
+  color: var(--accent);
+}
+
+.stk-status {
+  color: color-mix(in srgb, var(--accent) calc((1 - var(--resp)) * 100%), var(--ok));
+  font-weight: 700;
+}
+
+.stk-layers {
+  display: grid;
+  gap: 6px;
+}
+
+.stl {
+  --lit: 0; /* the fill: sweeps in when the request reaches this layer, then stays */
+  --act: 0; /* the layer the request is in right now */
+  position: relative;
+  display: grid;
+  grid-template-columns: 2em minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+  padding: 9px 14px;
+  border: 1px solid color-mix(in srgb, var(--accent) calc(var(--act) * 55% + var(--lit) * 12%), var(--rule));
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--paper) 70%, transparent);
+  box-shadow: 0 14px 34px -22px color-mix(in srgb, var(--accent) calc(var(--act) * 80%), transparent);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* The layer fills as the request reaches it. */
+.stl::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 14%, transparent), color-mix(in srgb, var(--sea) 40%, transparent));
+  opacity: calc(0.5 + var(--act) * 0.5);
+  transform: scaleX(var(--lit));
+  transform-origin: left;
+}
+
+.stl-n {
+  align-self: start;
+  padding-top: 4px;
+  color: color-mix(in srgb, var(--accent) calc(var(--lit) * 100%), var(--ink-3));
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.stl-body {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  align-items: center;
+  gap: 2px 18px;
+}
+
+.stl-k {
+  grid-column: 1;
+  font-family: var(--f-display);
+  font-size: 1.16rem;
+  font-weight: 460;
+  letter-spacing: -0.015em;
+  line-height: 1.1;
+}
+
+.stl-line {
+  grid-column: 1;
+  color: var(--ink-2);
+  font-size: 0.8rem;
+  line-height: 1.42;
+}
+
+.stl-skills {
+  display: flex;
+  flex-wrap: wrap;
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  gap: 4px;
+}
+
+.stl-skills li {
+  padding: 1px 8px;
+  border: 1px solid var(--rule);
+  border-radius: 99px;
+  background: var(--card);
+  color: var(--ink-2);
+  font-size: 0.7rem;
+  font-weight: 520;
+}
+
+/* Short screens: the pinned tower keeps title and skills; the line stays
+   for screen readers. */
+@media (min-width: 1024px) and (max-height: 760px) {
+  .sec--stack {
+    padding-block: calc(var(--header-h, 72px) + 8px) 16px;
+  }
+
+  .stk-h {
+    margin-bottom: 8px;
+  }
+
+  .stk-foot {
+    margin-top: 10px;
+  }
+}
+
+@media (min-width: 1024px) and (max-height: 819px) {
+  html.js .stk:not(.is-stacked):not(.is-static) .stl-line {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+.stk-wire {
+  position: absolute;
+  top: 52px;
+  bottom: 52px;
+  left: 26px;
+  width: 2px;
+  border-radius: 2px;
+  background: repeating-linear-gradient(to bottom, var(--rule-2) 0 4px, transparent 4px 8px);
+}
+
+.stk-trail {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, var(--accent), color-mix(in srgb, var(--accent) 40%, var(--sea)));
+  transform: scaleY(0);
+  transform-origin: top;
+}
+
+.stk-pkt {
+  position: absolute;
+  top: -7px;
+  left: -6px;
+  width: 14px;
+  height: 14px;
+  border: 3px solid var(--card);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--accent) calc((1 - var(--resp)) * 100%), var(--ok));
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--accent) 18%, transparent), 0 0 24px color-mix(in srgb, var(--accent) 60%, transparent);
+  opacity: 0;
+}
+
+.stk-foot {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+  color: var(--ink-3);
+  font-size: 0.7rem;
+}
+
+.stk-foot b {
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: var(--ok-soft);
+  color: var(--ok);
+}
+
+/* Without the pinned run: layers light one by one, no packet. */
+.stk.is-stacked .stk-wire,
+.stk.is-static .stk-wire {
+  display: none;
+}
+
+.stk.is-stacked .stk-tower,
+.stk.is-static .stk-tower {
+  padding-left: 20px;
+}
+
+.stk.is-static .stl,
+html:not(.js) .stl {
+  --lit: 1;
+}
+
+html:not(.js) .stk-wire,
+html:not(.js) .stk-tower {
+  padding-left: 20px;
+}
+
+html:not(.js) .stk-wire {
+  display: none;
+}
+
+/* ---------------------------------------------------------------- 02 work cards */
+
+.wc {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: stretch;
+}
+
+.wc-copy {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.wc-name {
+  margin-top: 18px;
+  font-family: var(--f-display);
+  font-size: clamp(2.4rem, 1.3rem + 3.2vw, 4.6rem);
+  font-weight: 330;
+  font-variation-settings: 'opsz' 144;
+  letter-spacing: -0.045em;
+  line-height: 0.95;
+}
+
+.wc-name--sm {
+  font-size: clamp(2rem, 1.3rem + 2vw, 3.2rem);
+}
+
+.wc-line {
+  margin-top: 16px;
+  max-width: 40ch;
+  color: var(--ink-2);
+  font-size: 1.02rem;
+  line-height: 1.55;
+}
+
+.wc-fact {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid var(--rule);
+}
+
+.wc-fact b {
+  flex: none;
+  color: var(--case);
+  font-family: var(--f-display);
+  font-size: clamp(2.2rem, 1.6rem + 1.6vw, 3.2rem);
+  font-weight: 380;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.wc-fact span {
+  color: var(--ink-2);
+  font-size: 0.92rem;
+  line-height: 1.35;
+}
+
+.wc-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  margin-top: 16px;
+  margin-bottom: 24px;
+  color: var(--ink-3);
+  font-size: 0.72rem;
+}
+
+.wc-stack i {
+  font-style: normal;
+  opacity: 0.6;
+}
+
+.wc-open {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  align-self: flex-start;
+  margin-top: auto;
+  padding: 13px 14px 13px 22px;
+  border-radius: 99px;
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 600;
+  font-size: 0.94rem;
+  text-decoration: none;
+  overflow: hidden;
+  isolation: isolate;
+  transition: color 0.4s var(--ease);
+}
+
+.wc-open::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--case);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.5s var(--ease);
+}
+
+.wc-open:hover::before,
+.wc-open:focus-visible::before {
+  transform: scaleX(1);
+}
+
+.wc-open-i {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--paper);
+  color: var(--ink);
+  transition: transform 0.45s var(--ease);
+}
+
+.wc-open:hover .wc-open-i {
+  transform: translateX(4px) rotate(-45deg);
+}
+
+/* The incident console: what if… → the failure acted out → handled. */
+.wc-inc {
+  --done: 1;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 18px 20px 20px;
+  border: 1px solid var(--rule);
+  border-radius: 20px;
+  background:
+    radial-gradient(var(--dots) 1px, transparent 1px) 0 0 / 14px 14px,
+    color-mix(in srgb, var(--case) 4%, var(--paper));
+}
+
+.wc-inc-h {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ink-3);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.wc-led {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--ok) calc(var(--done) * 100%), var(--bad));
+  box-shadow: 0 0 0 4px color-mix(in srgb, color-mix(in srgb, var(--ok) calc(var(--done) * 100%), var(--bad)) 18%, transparent);
+}
+
+.wc-replay {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-left: auto;
+  padding: 4px 10px;
+  border: 1px solid var(--rule);
+  border-radius: 99px;
+  background: var(--card);
+  color: var(--ink-2);
+  font: inherit;
+  font-size: 0.64rem;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition: border-color 0.3s, color 0.3s;
+}
+
+.wc-replay:hover,
+.wc-replay:focus-visible {
+  border-color: var(--case);
+  color: var(--case);
+}
+
+.wc-replay .icon {
+  transition: transform 0.6s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.wc-replay:hover .icon,
+.wc-replay:focus-visible .icon {
+  transform: rotate(-360deg);
+}
+
+.wc-q {
+  margin-top: 12px;
+  font-family: var(--f-display);
+  font-size: clamp(1.3rem, 1rem + 0.9vw, 1.8rem);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.wc-viz {
+  display: grid;
+  flex: 1;
+  place-items: center;
+  min-height: 0;
+  padding: 10px 4px;
+}
+
+.wc-viz .viz {
+  width: 100%;
+  max-width: 500px;
+  max-height: 100%;
+}
+
+/* Scenes render large here: text back to its drawn proportion. */
+.wc-viz .viz .v-t,
+.inc-viz .viz .v-t {
+  font-size: 9.5px;
+  letter-spacing: 0.02em;
+}
+
+.wc-a {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--ok-soft);
+  color: var(--ink);
+  font-weight: 560;
+  font-size: 0.95rem;
+}
+
+.wc-a .mono {
+  flex: none;
+  color: var(--ok);
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* Also shipped */
+.log-lead {
+  margin-top: 14px;
+  color: var(--ink-2);
+  font-family: var(--f-display);
+  font-size: clamp(1.15rem, 0.9rem + 0.8vw, 1.6rem);
+  font-style: italic;
+  font-weight: 350;
+  line-height: 1.25;
+}
+
+.hp--log .log li {
+  grid-template-columns: 5.5em minmax(0, 1fr) auto;
+  align-items: baseline;
+}
+
+.log-tags {
+  display: flex;
+  gap: 4px;
+}
+
+.log-tags i {
+  padding: 2px 7px;
+  border-radius: 99px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-style: normal;
+  font-size: 0.62rem;
+}
+
+@media (min-width: 1024px) and (min-height: 620px) {
+  html.js .hz:not(.hz-stack) .wc {
+    width: min(1180px, calc(100vw - 2 * var(--gutter) - 2 * var(--rail-w) - 80px));
+    height: min(640px, calc(100vh - 128px));
+  }
+
+  /* Same footprint as the project cards; the list fills the height. */
+  html.js .hz:not(.hz-stack) .hp--log {
+    width: min(1180px, calc(100vw - 2 * var(--gutter) - 2 * var(--rail-w) - 80px));
+    height: min(640px, calc(100vh - 128px));
+    grid-template-rows: auto auto auto 1fr;
+    row-gap: 0;
+  }
+
+  html.js .hz:not(.hz-stack) .hp--log .log {
+    align-content: end;
+    row-gap: 14px;
+  }
+
+  html.js .hz:not(.hz-stack) .hp--log .log li {
+    padding: 22px 0 18px;
+  }
+
+  html.js .hz:not(.hz-stack) .hp--log .log h4 {
+    font-size: 1.12rem;
+  }
+}
+
+@media (min-width: 1024px) and (min-height: 620px) and (max-height: 780px) {
+  html.js .hz:not(.hz-stack) .hp--log .log {
+    row-gap: 4px;
+  }
+
+  html.js .hz:not(.hz-stack) .hp--log .log li {
+    padding: 12px 0 10px;
+  }
+
+  html.js .hz:not(.hz-stack) .hp--log .log h4 {
+    font-size: 1rem;
+  }
+
+  .log-lead {
+    margin-top: 8px;
+  }
+
+  html.js .hz:not(.hz-stack) .hz-progress {
+    position: absolute;
+    left: 50%;
+    bottom: 22px;
+    display: block;
+    width: min(320px, 40vw);
+    height: 2px;
+    background: var(--rule);
+    transform: translateX(-50%);
+  }
+}
+
+/* The shortest pinned screens: the list needs the lead's line. */
+@media (min-width: 1024px) and (min-height: 620px) and (max-height: 680px) {
+  html.js .hz:not(.hz-stack) .hp--log .log-lead {
+    display: none;
+  }
+}
+
+@media (min-width: 1024px) and (min-height: 620px) and (max-height: 820px) {
+  html.js .hz:not(.hz-stack) .wc-name {
+    font-size: clamp(2.2rem, 1.2rem + 2.6vw, 3.6rem);
+  }
+
+  html.js .hz:not(.hz-stack) .wc-line {
+    font-size: 0.95rem;
+  }
+
+  html.js .hz:not(.hz-stack) .wc-fact {
+    margin-top: 14px;
+    padding-top: 12px;
+  }
+
+  html.js .hz:not(.hz-stack) .wc-q {
+    font-size: 1.3rem;
+  }
+}
+
+/* ---------------------------------------------------------------- 03 ai */
+
+.sec--ai .ai-tools {
+  margin-top: 40px;
+}
+
+/* ---------------------------------------------------------------- 04 path */
+
+.path {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: end;
+  margin-top: clamp(36px, 5vw, 64px);
+}
+
+.ps {
+  --step: clamp(40px, 5vw, 70px);
+  position: relative;
+  margin-bottom: calc(var(--i) * var(--step));
+  padding: 22px 22px 0 18px;
+}
+
+.ps-rise,
+.ps-tread {
+  position: absolute;
+  background: var(--accent);
+}
+
+.ps-tread {
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  transform-origin: left;
+}
+
+.ps-rise {
+  left: 0;
+  top: 0;
+  width: 2px;
+  height: var(--step);
+  transform-origin: bottom;
+}
+
+.ps:first-child .ps-rise {
+  display: none;
+}
+
+.ps-y {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--accent);
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+.ps-y em {
+  padding: 2px 7px;
+  border-radius: 99px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-style: normal;
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.ps-t {
+  margin-top: 8px;
+  font-family: var(--f-display);
+  font-size: clamp(1.3rem, 1rem + 0.9vw, 1.75rem);
+  font-weight: 420;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.ps-b {
+  margin-top: 8px;
+  color: var(--ink-2);
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+.ps--now .ps-tread::after {
+  content: '';
+  position: absolute;
+  right: -5px;
+  top: -5px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 50%, transparent);
+  animation: ps-pulse 2s ease-out infinite;
+}
+
+@keyframes ps-pulse {
+  to { box-shadow: 0 0 0 14px transparent; }
+}
+
+.path-meta {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px 32px;
+  margin-top: clamp(36px, 5vw, 56px);
+  padding-top: 22px;
+  border-top: 1px solid var(--rule);
+  color: var(--ink-2);
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+.path-meta .mono {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--ink-3);
+  font-size: 0.64rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.path-meta strong {
+  display: block;
+  color: var(--ink);
+  font-weight: 560;
+}
+
+.path-meta small {
+  display: block;
+  margin-top: 3px;
+  color: var(--ink-3);
+  font-size: 0.84rem;
+  line-height: 1.45;
+}
+
+/* Also shipped: a live site is linked from its name. */
+.log h4 a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--rule-2);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  transition: color 0.2s, text-decoration-color 0.2s;
+}
+
+.log h4 a svg {
+  display: inline-block;
+  margin-left: 4px;
+  color: var(--accent);
+  vertical-align: -1px;
+}
+
+.log h4 a:hover,
+.log h4 a:focus-visible {
+  color: var(--accent);
+  text-decoration-color: currentColor;
+}
+
+.sec--path .certs-row {
+  margin-top: 32px;
+}
+
+.sec--path .certs-row + .certs-row {
+  margin-top: 20px;
+}
+
+/* One summary button per screen: from 1181px the header pill carries its
+   label, so the hero does not repeat it. */
+@media (min-width: 1181px) {
+  .hero-cta .hero-tldr {
+    display: none;
+  }
+}
+
+/* ---------------------------------------------------------------- responsive */
+
+@media (max-width: 1023px) {
+  .sec--stack {
+    display: block;
+    min-height: 0;
+    padding-block: clamp(72px, 8vw, 120px);
+  }
+
+  .stk {
+    grid-template-columns: 1fr;
+  }
+
+  .stk-lede {
+    max-width: 60ch;
+  }
+
+
+  .wc {
+    grid-template-columns: 1fr;
+  }
+
+  .wc-open {
+    margin-top: 24px;
+  }
+
+  .path {
+    grid-template-columns: 1fr 1fr;
+    gap: 28px 0;
+    align-items: start;
+  }
+
+  .ps {
+    margin-bottom: 0;
+  }
+
+  .ps-rise {
+    display: none;
+  }
+
+  .path-meta {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+
+  .stk-tower {
+    padding: 14px 12px;
+    border-radius: 20px;
+  }
+
+  .stl {
+    grid-template-columns: 1fr;
+    gap: 4px;
+    padding: 12px;
+  }
+
+  .stl-body {
+    grid-template-columns: 1fr;
+  }
+
+  .stl-skills {
+    grid-column: 1;
+    grid-row: auto;
+    margin-top: 8px;
+  }
+
+  .wc-inc {
+    padding: 14px;
+  }
+
+  .hp--log .log li {
+    grid-template-columns: 4.5em minmax(0, 1fr);
+  }
+
+  .log-tags {
+    display: none;
+  }
+
+  .path {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  .ps {
+    padding: 18px 0 0;
+  }
+
+  .hero-scroll {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-scroll i::after,
+  .ps--now .ps-tread::after {
+    animation: none;
+  }
+}
