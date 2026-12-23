@@ -11,8 +11,6 @@
 //             acts out the failure that system survives (replayable)
 //   rail      a fixed trace waterfall; each span fills as you read it
 //   headings  words rise out of masks
-//   ai        the equation (switch a term off) and a git graph that draws in
-//             (agents branch, I merge); the selected step follows the scroll
 //   path      the career staircase climbs step by step
 //   contact   the closing line assembles; the footer rises and completes
 //
@@ -42,7 +40,6 @@ const RM = reducedMotion.matches;
     a restored scroll, a resize — measures it a whole pin-length too far down. */
 const pinnedIn = (el) => el.closest('.pin-spacer')?.firstElementChild || undefined;
 const HZ_QUERY = '(min-width: 1024px) and (min-height: 620px)';
-const pad = (n) => String(n).padStart(2, '0');
 
 /* ------------------------------------------------------------------ */
 /* 00 Hero — the name renders through the stack                        */
@@ -473,112 +470,7 @@ function initWork() {
 }
 
 /* ------------------------------------------------------------------ */
-/* 03 AI × Engineering                                                 */
-/* ------------------------------------------------------------------ */
-
-function initEquation() {
-  const eq = $('[data-eq]');
-  if (!eq) return;
-  const results = JSON.parse(eq.dataset.results);
-  const out = $('[data-eq-out]', eq);
-  const why = $('[data-eq-why]', eq);
-  const terms = $$('[data-eq-term]', eq);
-
-  const update = () => {
-    const off = terms.filter((t) => t.getAttribute('aria-pressed') === 'false').map((t) => t.dataset.eqTerm);
-    const r = off.length === 0 ? results.all : off.length === 1 ? results[off[0]] : results.many;
-    eq.classList.toggle('is-broken', off.length > 0);
-    if (RM) {
-      out.textContent = r.out;
-      why.textContent = r.why;
-      return;
-    }
-    gsap.to(out, { duration: 0.7, scrambleText: { text: r.out, chars: 'abcdefghijklmnopqrstuvwxyz', speed: 0.6 } });
-    gsap.fromTo(why, { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: 0.45, onStart: () => { why.textContent = r.why; } });
-  };
-
-  terms.forEach((t) => t.addEventListener('click', () => {
-    t.setAttribute('aria-pressed', String(t.getAttribute('aria-pressed') !== 'true'));
-    update();
-  }));
-
-  if (RM) return;
-  const tl = gsap.timeline()
-    .fromTo($$('.eq-t, .eq-op, .eq-out', eq), { y: 34, opacity: 0 }, { y: 0, opacity: 1, stagger: 0.08, duration: 0.7, ease: 'power3.out' });
-  replay(eq, tl);
-}
-
-function initGitFlow() {
-  const gf = $('[data-gf]');
-  if (!gf) return;
-  const steps = $$('[data-gf-step]', gf);
-  const detail = $('[data-gf-detail]', gf);
-  const n = steps.length;
-  let current = -1;
-  let auto = 0;
-
-  // Every step's detail sits in the same grid cell, so the strip's height is
-  // the tallest one and never changes while scrolling (no layout shift).
-  const details = steps.map((st, i) => {
-    const p = document.createElement('p');
-    const label = document.createElement('span');
-    label.className = 'mono';
-    label.textContent = `${pad(i + 1)} · ${$('.gf-stage', st)?.lastChild?.textContent || ''} — what the agents do`;
-    p.append(label, $('.gf-ai', st)?.lastChild?.textContent || '');
-    detail?.append(p);
-    return p;
-  });
-
-  const set = (i) => {
-    if (i === current) return;
-    current = i;
-    steps.forEach((s, k) => {
-      s.classList.toggle('is-on', k === i);
-      s.classList.toggle('is-past', k < i);
-    });
-    details.forEach((p, k) => p.classList.toggle('is-on', k === i));
-    if (!RM && detail) gsap.fromTo(details[i], { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: 0.35, clearProps: 'opacity,transform' });
-  };
-  set(0);
-  steps.forEach((s, i) => {
-    s.addEventListener('pointerenter', () => set(i));
-    s.addEventListener('pointermove', () => set(i));
-    s.addEventListener('focus', () => set(i));
-    s.addEventListener('click', () => set(i));
-  });
-
-  if (RM) return;
-  const mm = gsap.matchMedia();
-  mm.add('(min-width: 1024px)', () => {
-    // Scrolling moves the selection only when it reaches a new step, so a
-    // step the visitor hovered stays selected.
-    ScrollTrigger.create({
-      trigger: gf,
-      start: 'top 78%',
-      end: 'bottom 62%',
-      onUpdate: (self) => {
-        const i = Math.min(n - 1, Math.floor(self.progress * n));
-        if (i !== auto) set((auto = i));
-      },
-    });
-    const tl = gsap.timeline();
-    steps.forEach((s, i) => {
-      const at = i * 0.22;
-      tl.fromTo($('[data-gf-graph]', s), { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)', duration: 0.6, ease: 'power2.inOut' }, at)
-        .fromTo($$('.gf-dot, .gf-gate', s), { scale: 0 }, { scale: 1, duration: 0.3, stagger: 0.1, ease: 'back.out(3)' }, at + 0.2)
-        .fromTo($$('.gf-agent', s), { y: 10, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, stagger: 0.05, ease: 'power2.out' }, at + 0.05)
-        .fromTo($$('.gf-stage, .gf-me, .gf-proof', s), { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, stagger: 0.06, ease: 'power2.out' }, at + 0.2);
-    });
-    replay(gf, tl, { start: 'top 82%', end: 'bottom 18%' });
-  });
-  mm.add('(max-width: 1023px)', () => {
-    steps.forEach((s) => replay(s, gsap.timeline()
-      .fromTo(s, { x: -24, opacity: 0 }, { x: 0, opacity: 1, duration: 0.6, ease: 'power3.out' })));
-  });
-}
-
-/* ------------------------------------------------------------------ */
-/* 04 Path — the career climbs                                         */
+/* 03 Path — the career climbs                                         */
 /* ------------------------------------------------------------------ */
 
 function initPath() {
@@ -659,7 +551,7 @@ function initContact() {
 export function initSite() {
   // Pinned sections first, top to bottom: later triggers measure with their spacing.
   // Each part runs on its own, so one failure never stops the rest.
-  [initStack, initWork, initRail, initSpanLines, initHeadings, initEquation, initGitFlow, initPath, initContact, initHero].forEach((init) => {
+  [initStack, initWork, initRail, initSpanLines, initHeadings, initPath, initContact, initHero].forEach((init) => {
     try {
       init();
     } catch (err) {

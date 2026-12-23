@@ -38,7 +38,7 @@ export const profile = {
   // resume/resume.html — the public copy has no phone number. '' hides it.
   resume: 'Femina-Suma-Resume.pdf',
 
-  employer: 'AtliQ',
+  employer: 'AtliQ Technologies',
 };
 
 // The hero's track record: outcomes and recognition, never volume counts.

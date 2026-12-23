@@ -6,6 +6,8 @@
 //   break it   the failure it was built to survive, acted out (replayable)
 //   how        the architecture as a flow you can step through
 //   owned      what I did, and what changed because of it
+//   built      School ERP only: how it was built — the agent workflow as a
+//              git graph (agents branch, I merge)
 //   calls      hard questions and their answers — or, for AI products,
 //              where the model stops, read as a diff
 //   decisions  the design decisions, numbered
@@ -15,12 +17,12 @@
 // Like the home page, it is complete HTML without JavaScript.
 
 import { profile } from '../content/profile.js';
-import { boundaries } from '../content/ai.js';
+import { boundaries, builtWith, pipeline, aiExtras } from '../content/ai.js';
 import { renderDiagram } from './diagram.js';
 import { vizSvg } from './viz.js';
 import { icons } from './icons.js';
 import { esc, list, when, pad } from './util.js';
-import { byId, header, statusClass, questionFor, tldrDialog, lightbox } from './parts.js';
+import { byId, header, statusClass, questionFor, tldrDialog, lightbox, MODEL_CLASS } from './parts.js';
 import { WORK_ORDER, contactSection } from './home.js';
 
 const BASE = '../../';
@@ -88,6 +90,33 @@ function reviewPanel(b) {
   </div>`;
 }
 
+/** How a feature ships: agents work on a branch; only my call merges to main. */
+function gitFlow() {
+  return `<div class="gf" data-gf>
+    <p class="gf-legend mono" aria-hidden="true"><span class="gf-lg gf-lg--ai">agents/* · volume</span><span class="gf-lg gf-lg--main">main · my call + proof</span></p>
+    <ol class="gf-steps">
+      ${list(pipeline, (st, i) => `<li class="gf-step${st.agents.length ? '' : ' gf-step--solo'}" style="--i:${i}" data-gf-step="${i}" tabindex="0">
+        <div class="gf-agents">${st.agents.length
+          ? list(st.agents, (a) => `<span class="gf-agent m-${MODEL_CLASS[a.model] || 'none'}">${esc(a.name)}${a.model ? ` <em>${esc(a.model)}</em>` : ''}</span>`)
+          : '<span class="gf-agent gf-agent--none">no agents — by design</span>'}</div>
+        <div class="gf-graph" aria-hidden="true" data-gf-graph>
+          <svg viewBox="0 0 100 60" preserveAspectRatio="none">
+            ${st.agents.length ? '<path class="gf-branch" d="M0 46 C 16 46, 14 12, 32 12 L 68 12 C 86 12, 84 46, 100 46"/>' : ''}
+            <path class="gf-main" d="M0 46 L100 46"/>
+          </svg>
+          ${st.agents.length ? '<i class="gf-dot"></i>' : ''}
+          <i class="gf-gate"></i>
+        </div>
+        <p class="gf-stage"><span class="mono">${pad(i + 1)}</span>${esc(st.title)}</p>
+        <p class="gf-me"><span class="mono">my call</span>${esc(st.me)}</p>
+        <p class="gf-proof mono">${esc(st.proof)}</p>
+        <p class="gf-ai"><span class="mono">what the agents do</span>${esc(st.ai)}</p>
+      </li>`)}
+    </ol>
+    <p class="gf-detail js-only" aria-live="polite" data-gf-detail></p>
+  </div>`;
+}
+
 /** Section heading with the case-study span line, like the home page's. */
 function pjHead(n, path, title, lead = '') {
   return `<header class="sh pj-sh">
@@ -104,6 +133,7 @@ export function renderProject(id, { dev = false } = {}) {
   const q = questionFor(id);
   const b = boundaries.find((x) => x.id === id);
   const isAi = Boolean(p.ai);
+  const built = builtWith.project === id;
 
   // The sections this project has, in order; the trace rail follows them.
   const spans = [
@@ -112,6 +142,7 @@ export function renderProject(id, { dev = false } = {}) {
     { id: 'break-it', path: '/break-it', label: 'Try to break it' },
     { id: 'how', path: '/how', label: 'How it works' },
     { id: 'owned', path: '/owned', label: 'What I owned' },
+    ...(built ? [{ id: 'built', path: '/built', label: 'How it was built' }] : []),
     isAi ? { id: 'model', path: '/model', label: 'Where the model stops' } : { id: 'calls', path: '/calls', label: 'Hard calls' },
     { id: 'decisions', path: '/decisions', label: 'Decisions' },
     ...(p.gallery ? [{ id: 'screens', path: '/screens', label: 'Screens' }] : []),
@@ -193,6 +224,14 @@ export function renderProject(id, { dev = false } = {}) {
         </div>
       </div>
     </section>`,
+
+    built: built ? `<section class="sec pj-sec pj-sec--built" ${span('built')}>
+      <div class="wrap">
+        ${heading('built', 'How it was <em>built.</em>', builtWith.lead)}
+        ${gitFlow()}
+        <p class="ai-tools mono"><span>In my hands daily</span>${list(aiExtras.tools, (t) => `<b>${esc(t)}</b>`)}</p>
+      </div>
+    </section>` : '',
 
     calls: !isAi ? `<section class="sec pj-sec" ${span('calls')}>
       <div class="wrap">

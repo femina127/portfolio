@@ -10,28 +10,26 @@
 //                 every layer she works in
 //   02 /work      five projects on a horizontal run; each card acts out the
 //                 failure that project was built to survive
-//   03 /ai        AI × engineering — the equation and the git graph
-//   04 /path      the career as a staircase, 2023 → now
-//   05 /contact   close the connection
+//   03 /path      the career as a staircase, 2023 → now (2026 links to how
+//                 the School ERP is built with AI agents)
+//   04 /contact   close the connection
 //
 // The page is complete, semantic HTML without JavaScript.
 
 import { profile, stats } from '../content/profile.js';
 import { featured, moreWork } from '../content/work.js';
 import { about, experience, workflow, stackLayers, path, contactPitch } from '../content/sections.js';
-import { aiStatement, pipeline, aiExtras, equation } from '../content/ai.js';
 import { icons } from './icons.js';
 import { esc, list, when, pad } from './util.js';
 import { vizSvg } from './viz.js';
 import {
-  projectHref, channels, header, MODEL_CLASS, statusClass, questionFor, tldrDialog, lightbox,
+  projectHref, channels, header, statusClass, questionFor, tldrDialog, lightbox,
 } from './parts.js';
 
 const SPANS = [
   { id: 'top', path: '/', label: 'Request' },
   { id: 'about', path: '/stack', label: 'The whole request' },
   { id: 'work', path: '/work', label: 'Selected work' },
-  { id: 'ai', path: '/ai', label: 'AI × Engineering' },
   { id: 'experience', path: '/path', label: 'Path' },
   { id: 'contact', path: '/contact', label: 'Close the connection' },
 ];
@@ -194,80 +192,20 @@ function workSection() {
 }
 
 /* ------------------------------------------------------------------ */
-/* 03 AI × Engineering                                                 */
-/* ------------------------------------------------------------------ */
-
-/** Judgement + Engineering + AI = … — switch a term off to see the result. */
-function equationBlock() {
-  const all = equation.results.all;
-  return `<div class="eq" data-eq data-results='${esc(JSON.stringify(equation.results))}'>
-    <p class="eq-h mono"><span>the equation</span><span class="js-only">switch a term off</span></p>
-    <div class="eq-line">
-      ${list(equation.terms, (t, i) => `${i ? '<span class="eq-op" aria-hidden="true">+</span>' : ''}<button class="eq-t" type="button" aria-pressed="true" data-eq-term="${t.id}"><span class="eq-k mono">${esc(t.k)}</span><span class="eq-l">${esc(t.label)}</span><span class="eq-x" aria-hidden="true"></span></button>`)}
-      <span class="eq-op eq-op--eq" aria-hidden="true">=</span>
-      <output class="eq-out" data-eq-out aria-live="polite">${esc(all.out)}</output>
-    </div>
-    <p class="eq-why" data-eq-why>${esc(all.why)}</p>
-  </div>`;
-}
-
-/** How a feature ships: agents work on a branch; only my call merges to main. */
-function gitFlow() {
-  return `<div class="gf" data-gf>
-    <p class="gf-legend mono" aria-hidden="true"><span class="gf-lg gf-lg--ai">agents/* · volume</span><span class="gf-lg gf-lg--main">main · my call + proof</span></p>
-    <ol class="gf-steps">
-      ${list(pipeline, (st, i) => `<li class="gf-step${st.agents.length ? '' : ' gf-step--solo'}" style="--i:${i}" data-gf-step="${i}" tabindex="0">
-        <div class="gf-agents">${st.agents.length
-          ? list(st.agents, (a) => `<span class="gf-agent m-${MODEL_CLASS[a.model] || 'none'}">${esc(a.name)}${a.model ? ` <em>${esc(a.model)}</em>` : ''}</span>`)
-          : '<span class="gf-agent gf-agent--none">no agents — by design</span>'}</div>
-        <div class="gf-graph" aria-hidden="true" data-gf-graph>
-          <svg viewBox="0 0 100 60" preserveAspectRatio="none">
-            ${st.agents.length ? '<path class="gf-branch" d="M0 46 C 16 46, 14 12, 32 12 L 68 12 C 86 12, 84 46, 100 46"/>' : ''}
-            <path class="gf-main" d="M0 46 L100 46"/>
-          </svg>
-          ${st.agents.length ? '<i class="gf-dot"></i>' : ''}
-          <i class="gf-gate"></i>
-        </div>
-        <p class="gf-stage"><span class="mono">${pad(i + 1)}</span>${esc(st.title)}</p>
-        <p class="gf-me"><span class="mono">my call</span>${esc(st.me)}</p>
-        <p class="gf-proof mono">${esc(st.proof)}</p>
-        <p class="gf-ai"><span class="mono">what the agents do</span>${esc(st.ai)}</p>
-      </li>`)}
-    </ol>
-    <p class="gf-detail js-only" aria-live="polite" data-gf-detail></p>
-  </div>`;
-}
-
-function aiSection() {
-  return `<section class="sec sec--ai" id="ai" aria-labelledby="ai-title" data-span="3">
-    <div class="wrap">
-      ${spanHead(3, `${esc(aiStatement.generated)} <em>${esc(aiStatement.judged)}</em>`, aiStatement.lead, `${workflow.agents.length} agents · ${pipeline.length} gates`)}
-      ${equationBlock()}
-      <div class="ai-sub">
-        <h3 class="sub-h" data-split>How a feature ships: <em>agents branch, I merge.</em></h3>
-        <p>My AI-assisted delivery workflow, from spec to hand-off. Agents do the volume on their branch; nothing reaches main without my call and the code’s proof.</p>
-      </div>
-      ${gitFlow()}
-      <p class="ai-tools mono"><span>In my hands daily</span>${list(aiExtras.tools, (t) => `<b>${esc(t)}</b>`)}</p>
-    </div>
-  </section>`;
-}
-
-/* ------------------------------------------------------------------ */
-/* 04 Path                                                             */
+/* 03 Path                                                             */
 /* ------------------------------------------------------------------ */
 
 function pathSection() {
   const x = experience;
-  return `<section class="sec sec--path" id="experience" aria-labelledby="experience-title" data-span="4">
+  return `<section class="sec sec--path" id="experience" aria-labelledby="experience-title" data-span="3">
     <div class="wrap">
-      ${spanHead(4, 'From first feature <em>to technical lead.</em>', `${x.title} at ${x.org} since ${profile.since} — each year, a wider slice of the system.`, `${profile.since} — now`)}
+      ${spanHead(3, 'From first feature <em>to technical lead.</em>', `${x.title} at ${x.org} since ${profile.since} — each year, a wider slice of the system.`, `${profile.since} — now`)}
       <ol class="path" data-path>
         ${list(path, (s, i) => `<li class="ps${i === path.length - 1 ? ' ps--now' : ''}" style="--i:${i}" data-ps>
           <span class="ps-rise" aria-hidden="true"></span><span class="ps-tread" aria-hidden="true"></span>
           <span class="ps-y mono">${esc(s.year)}${i === path.length - 1 ? ' <em>now</em>' : ''}</span>
           <h3 class="ps-t">${esc(s.title)}</h3>
-          <p class="ps-b">${esc(s.body)}</p>
+          <p class="ps-b">${esc(s.body)}${when(s.more, () => ` <a class="ps-more" href="${esc(s.more.href)}">${esc(s.more.label)}${icons.arrowRight(13)}</a>`)}</p>
         </li>`)}
       </ol>
       <div class="path-meta">
@@ -287,7 +225,7 @@ function pathSection() {
 }
 
 /* ------------------------------------------------------------------ */
-/* 05 Close the connection                                             */
+/* 04 Close the connection                                             */
 /* ------------------------------------------------------------------ */
 
 // The page is one request: the footer is where it completes. Nothing here
@@ -306,9 +244,10 @@ function siteFooter({ top, year }) {
 export function contactSection(dev, { base = '', span = true, top = '#top', current = '' } = {}) {
   const ch = channels();
   const year = new Date().getFullYear();
-  return `<section class="sec sec--contact theme-dark" id="contact" aria-labelledby="contact-title"${span ? ' data-span="5"' : ''} data-dark>
+  const n = SPANS.findIndex((s) => s.id === 'contact');
+  return `<section class="sec sec--contact theme-dark" id="contact" aria-labelledby="contact-title"${span ? ` data-span="${n}"` : ''} data-dark>
     <div class="wrap">
-      <p class="sh-span mono" data-span-line><span class="sh-n">span 05</span><span class="sh-path">/contact</span><span class="sh-line" aria-hidden="true"><i></i></span><span class="sh-meta">connection: keep-alive</span></p>
+      <p class="sh-span mono" data-span-line><span class="sh-n">span ${pad(n)}</span><span class="sh-path">/contact</span><span class="sh-line" aria-hidden="true"><i></i></span><span class="sh-meta">connection: keep-alive</span></p>
       <div class="contact-grid">
         <div class="contact-ask">
           <h2 class="contact-big" id="contact-title" data-contact-big>Let’s build it <em>right.</em></h2>
@@ -374,7 +313,6 @@ export function renderHome({ dev = false } = {}) {
     ${hero()}
     ${stackSection()}
     ${workSection()}
-    ${aiSection()}
     ${pathSection()}
     ${contactSection(dev)}
   </main>

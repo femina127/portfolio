@@ -20,7 +20,6 @@ export const projectHref = (id, base = '') => `${base}projects/${id}/`;
 export const NAV = [
   { id: 'about', label: 'About' },
   { id: 'work', label: 'Work' },
-  { id: 'ai', label: 'AI × Engineering' },
   { id: 'experience', label: 'Experience' },
 ];
 
@@ -162,7 +161,7 @@ export function renderJsonLd(page = 'home') {
     knowsAbout: ['Software engineering', 'Backend development', 'Full-stack development', 'Laravel', 'PHP', 'Python', 'FastAPI', 'PostgreSQL', 'MySQL', 'Software architecture', 'Payment integrations', 'Multi-tenant SaaS', 'Cloud engineering', 'Docker', 'Applied AI', 'AI-assisted software development'],
     ...(profile.employer ? { worksFor: { '@type': 'Organization', name: profile.employer } } : {}),
     alumniOf: { '@type': 'CollegeOrUniversity', name: 'Sardar Vallabhbhai Patel Institute of Technology' },
-    award: '4× Performer of the Quarter, AtliQ',
+    award: '4× Performer of the Quarter, AtliQ Technologies',
     ...(sameAs.length ? { sameAs } : {}),
   };
   const p = byId[page];

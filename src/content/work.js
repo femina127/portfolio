@@ -610,9 +610,9 @@ export const moreWork = [
   {
     name: 'Chess Puzzle Generator',
     year: '2026',
-    stack: 'Python · Flask · Stockfish · Docker',
-    body: 'A stateless service that turns a player’s own games into puzzles built from their mistakes. I added Lichess ingestion, engine optimisation, a fail-closed API-key guard, and the Docker and GitLab CI/CD setup.',
-    tags: ['Python', 'DevOps'],
+    stack: 'Python · Stockfish · Lichess\u00a0DB · Docker',
+    body: 'A stateless service that turns a player’s own games into puzzles built from their mistakes, plus a puzzle service that streams the public Lichess puzzle database into MySQL: theme lookups on multi-valued JSON indexes, the Lichess API as a fallback when local coverage runs short, and daily and monthly ingestion crons. I also added engine optimisation, a fail-closed API-key guard, and the Docker and GitLab CI/CD setup.',
+    tags: ['Data', 'DevOps'],
   },
   {
     name: 'Chess Coaching API — Offline Demo Mode',

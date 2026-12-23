@@ -638,13 +638,7 @@ html:not(.js) .stk-wire {
   }
 }
 
-/* ---------------------------------------------------------------- 03 ai */
-
-.sec--ai .ai-tools {
-  margin-top: 40px;
-}
-
-/* ---------------------------------------------------------------- 04 path */
+/* ---------------------------------------------------------------- 03 path */
 
 .path {
   display: grid;
@@ -720,6 +714,33 @@ html:not(.js) .stk-wire {
   color: var(--ink-2);
   font-size: 0.92rem;
   line-height: 1.5;
+}
+
+/* A step's link onward (2026 → how the School ERP is built with AI agents). */
+.ps-more {
+  display: flex;
+  width: fit-content;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+  color: var(--accent);
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.ps-more .icon {
+  transition: transform 0.25s ease;
+}
+
+.ps-more:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.ps-more:hover .icon,
+.ps-more:focus-visible .icon {
+  transform: translateX(3px);
 }
 
 .ps--now .ps-tread::after {

@@ -160,7 +160,7 @@ result  no hallucinated hotel or over-budget package can ship`,
 
 export const experience = {
   title: 'Software Engineer',
-  org: 'AtliQ',
+  org: 'AtliQ Technologies',
   period: 'Jul 2023 — Present',
   summary:
     'Backend-focused engineer on client products across ticketing, e-commerce, fintech, compliance, education and applied AI — usually as the owner of a product’s backend, its integrations and its path to production.',
@@ -205,9 +205,9 @@ export const experience = {
   ],
   // The facts row under the career path: each one a label, a value and a note.
   meta: [
-    { k: 'Role', v: 'Software Engineer · AtliQ · Jul 2023 — Present', note: 'Before AtliQ: web development intern at Suven Consultants, 2022.' },
-    { k: 'Education', v: 'B.E. Information Technology · CGPA 9.30', note: 'Sardar Vallabhbhai Patel Institute of Technology, 2019 — 2023' },
-    { k: 'Hackathons', v: 'A rental e-commerce platform and a resource-allocation system with forecasting', note: 'AtliQ internal hackathons' },
+    { k: 'Role', v: 'Software Engineer · AtliQ Technologies · Jul\u00a02023\u00a0—\u00a0Present', note: 'Before that: web development intern at Suven Consultants, 2022.' },
+    { k: 'Education', v: 'B.E. Information Technology · CGPA 9.30', note: 'Sardar Vallabhbhai Patel Institute of Technology, 2019\u00a0—\u00a02023' },
+    { k: 'Hackathons', v: 'A rental e-commerce platform and a resource-allocation system with forecasting', note: 'AtliQ Technologies internal hackathons' },
   ],
 };
 
@@ -272,12 +272,14 @@ export const stackLayers = [
 ];
 
 // The home page's career path: responsibility growing year by year.
+// `more` adds a link after a step's text (its href is relative to the home page).
 // Drawn from the experience phases above; project details live on project pages.
 export const path = [
   { year: '2023', title: 'Shipping features', body: 'Joined as an intern, full-time from July: order, refund and return flows and mobile APIs, in Laravel.' },
   { year: '2024', title: 'Owning a platform', body: 'Primary backend engineer on a production platform — from its first database table.' },
   { year: '2025', title: 'Architecture & scale', body: 'From features to systems: integrations behind interfaces, a shared core, scheduled reconciliation.' },
-  { year: '2026', title: 'Leading, with AI', body: 'Sole engineer and technical lead on a new SaaS, with AI agents in the workflow. Across the team: code reviews, mentoring, onboarding.' },
+  { year: '2026', title: 'Leading, with AI', body: 'Sole engineer and technical lead on a new SaaS, with AI agents in the workflow. Across the team: code reviews, mentoring, onboarding.',
+    more: { label: 'How I build with AI agents', href: 'projects/school-erp/#built' } },
 ];
 
 // The closing span. Each "bring me" line points at the case study that proves

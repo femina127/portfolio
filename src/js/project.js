@@ -7,6 +7,8 @@
 //   break it   the failure plays when you arrive; inject it again any time
 //   lists      owned work, hard calls and decisions rise in
 //   model      the trust boundary draws, then the diff applies line by line
+//   built      (School ERP) the git graph draws step by step; the selected
+//              step follows the scroll, or the one you point at
 //   next       the next project's name slides in, ready to be opened
 //
 // Every entrance plays whenever its block comes into view, from below or
@@ -24,6 +26,7 @@ import { replay, onView, whenReady } from './replay.js';
 gsap.registerPlugin(ScrollTrigger, ScrambleTextPlugin);
 
 const RM = reducedMotion.matches;
+const pad = (n) => String(n).padStart(2, '0');
 
 /** The stack slice: layers settle, then a request runs down and back, again and again. */
 function sliceLoop(slice) {
@@ -175,6 +178,76 @@ function initNext() {
     .fromTo(chars, { yPercent: 100, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.8, ease: 'expo.out', stagger: 0.03 }), { start: 'top 92%' });
 }
 
+/** How it was built: agents branch, I merge. */
+function initGitFlow() {
+  const gf = $('[data-gf]');
+  if (!gf) return;
+  const steps = $$('[data-gf-step]', gf);
+  const detail = $('[data-gf-detail]', gf);
+  const n = steps.length;
+  let current = -1;
+  let auto = 0;
+
+  // Every step's detail sits in the same grid cell, so the strip's height is
+  // the tallest one and never changes while scrolling (no layout shift).
+  const details = steps.map((st, i) => {
+    const p = document.createElement('p');
+    const label = document.createElement('span');
+    label.className = 'mono';
+    label.textContent = `${pad(i + 1)} · ${$('.gf-stage', st)?.lastChild?.textContent || ''} — what the agents do`;
+    p.append(label, $('.gf-ai', st)?.lastChild?.textContent || '');
+    detail?.append(p);
+    return p;
+  });
+
+  const set = (i) => {
+    if (i === current) return;
+    current = i;
+    steps.forEach((s, k) => {
+      s.classList.toggle('is-on', k === i);
+      s.classList.toggle('is-past', k < i);
+    });
+    details.forEach((p, k) => p.classList.toggle('is-on', k === i));
+    if (!RM && detail) gsap.fromTo(details[i], { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: 0.35, clearProps: 'opacity,transform' });
+  };
+  set(0);
+  steps.forEach((s, i) => {
+    s.addEventListener('pointerenter', () => set(i));
+    s.addEventListener('pointermove', () => set(i));
+    s.addEventListener('focus', () => set(i));
+    s.addEventListener('click', () => set(i));
+  });
+
+  if (RM) return;
+  const mm = gsap.matchMedia();
+  mm.add('(min-width: 1024px)', () => {
+    // Scrolling moves the selection only when it reaches a new step, so a
+    // step the visitor hovered stays selected.
+    ScrollTrigger.create({
+      trigger: gf,
+      start: 'top 78%',
+      end: 'bottom 62%',
+      onUpdate: (self) => {
+        const i = Math.min(n - 1, Math.floor(self.progress * n));
+        if (i !== auto) set((auto = i));
+      },
+    });
+    const tl = gsap.timeline();
+    steps.forEach((s, i) => {
+      const at = i * 0.22;
+      tl.fromTo($('[data-gf-graph]', s), { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)', duration: 0.6, ease: 'power2.inOut' }, at)
+        .fromTo($$('.gf-dot, .gf-gate', s), { scale: 0 }, { scale: 1, duration: 0.3, stagger: 0.1, ease: 'back.out(3)' }, at + 0.2)
+        .fromTo($$('.gf-agent', s), { y: 10, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, stagger: 0.05, ease: 'power2.out' }, at + 0.05)
+        .fromTo($$('.gf-stage, .gf-me, .gf-proof', s), { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, stagger: 0.06, ease: 'power2.out' }, at + 0.2);
+    });
+    replay(gf, tl, { start: 'top 82%', end: 'bottom 18%' });
+  });
+  mm.add('(max-width: 1023px)', () => {
+    steps.forEach((s) => replay(s, gsap.timeline()
+      .fromTo(s, { x: -24, opacity: 0 }, { x: 0, opacity: 1, duration: 0.6, ease: 'power3.out' })));
+  });
+}
+
 export function initProject() {
   if (!$('[data-project]')) return;
   initHero();
@@ -183,5 +256,6 @@ export function initProject() {
   initIncident();
   initItems();
   initModel();
+  initGitFlow();
   initNext();
 }

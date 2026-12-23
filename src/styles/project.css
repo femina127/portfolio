@@ -934,3 +934,8 @@
 .pj-sec {
   overflow-x: clip;
 }
+
+/* How it was built (School ERP): the git flow, then the tools line. */
+.pj-sec--built .ai-tools {
+  margin-top: 40px;
+}

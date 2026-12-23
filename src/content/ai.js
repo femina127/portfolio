@@ -1,12 +1,12 @@
-// The AI chapter: philosophy, the trust-boundary explorer and the delivery pipeline.
+// AI content: the trust boundaries (on the AI case studies) and the School ERP's
+// delivery pipeline (its "How it was built" section).
 // Sources: package_builder case study (iterations), booking_platform (voice agent),
 // school-erp/.claude (agents, commands, settings) and its docs.
 
-export const aiStatement = {
-  generated: 'AI can generate code.',
-  judged: 'Judgement decides what ships.',
-  lead:
-    'I treat models as fast, fallible collaborators. They draft, explore and implement; I decide where they are allowed to act — and I make the system prove they were right.',
+// The School ERP case study's "How it was built" section: this line, then the pipeline below.
+export const builtWith = {
+  project: 'school-erp',
+  lead: 'AI can generate code; judgement decides what ships. Agents do the volume on their own branch, and nothing reaches main without my call and the code’s proof.',
 };
 
 // "Where the line goes": what the model is trusted with vs. what code guarantees,
@@ -150,36 +150,4 @@ export const aiExtras = {
     },
   ],
   tools: ['Claude Code', 'Cursor', 'Windsurf', 'Antigravity', 'MCP'],
-};
-
-// The equation in the AI section: switch a term off and see what you get.
-// Every consequence below is drawn from the projects above, not invented.
-export const equation = {
-  terms: [
-    { id: 'human', k: 'me', label: 'Judgement' },
-    { id: 'eng', k: 'code', label: 'Engineering' },
-    { id: 'ai', k: 'agents', label: 'AI' },
-  ],
-  results: {
-    all: {
-      out: 'Software that holds',
-      why: 'Agents bring the volume, engineering brings the structure, and I decide what ships. On the School ERP that meant 42 reviewed plans, ~1,200 tests and an 80% coverage gate in CI.',
-    },
-    ai: {
-      out: 'Correct, but slow',
-      why: 'The same judgement and the same rules — but every plan, every review and every test written by hand.',
-    },
-    human: {
-      out: 'Fast, and confidently wrong',
-      why: 'What happened before I moved the line: the package builder invented hotels and went over budget in roughly one build in five, and the voice agent told callers “booked” before a booking existed.',
-    },
-    eng: {
-      out: 'Plausible, but unproven',
-      why: 'No validator re-pricing in Python, no tool gate on “booked”, no race scripts: nothing makes the system prove the model was right.',
-    },
-    many: {
-      out: 'Nothing worth shipping',
-      why: 'Switch a term back on.',
-    },
-  },
 };

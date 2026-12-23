@@ -1606,149 +1606,8 @@ html:not(.js) .slice-wire i {
   }
 }
 
-/* ---------------------------------------------------------------- 03 AI */
+/* ------------------------------- git flow (School ERP: how it was built) */
 
-.ai-sub {
-  display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
-  gap: 32px;
-  align-items: end;
-  margin: clamp(72px, 9vw, 120px) 0 28px;
-}
-
-.ai-sub p {
-  color: var(--ink-2);
-}
-
-/* The equation: Judgement + Engineering + AI = … */
-.eq {
-  padding: clamp(20px, 3vw, 34px);
-  border: 1px solid var(--rule);
-  border-radius: 24px;
-  background: var(--card);
-  box-shadow: 0 30px 60px -44px var(--shadow-c);
-}
-
-.eq-h {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  color: var(--ink-3);
-  font-size: 0.7rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.eq-line {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px 14px;
-  margin-top: 18px;
-}
-
-.eq-t {
-  position: relative;
-  display: inline-flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 2px;
-  padding: 10px 18px 12px;
-  border: 1px solid var(--rule-2);
-  border-radius: 16px;
-  background: var(--paper);
-  color: var(--ink);
-  font: inherit;
-  text-align: left;
-  cursor: pointer;
-  /* no opacity/transform transitions here: GSAP animates those on scroll */
-  transition: border-color 0.25s, background 0.25s, box-shadow 0.3s var(--ease), color 0.25s;
-}
-
-.eq-t:hover {
-  border-color: var(--accent);
-  box-shadow: 0 10px 24px -14px var(--shadow-c), 0 0 0 4px var(--accent-soft);
-}
-
-.eq-t:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 3px;
-}
-
-.eq-k {
-  color: var(--accent);
-  font-size: 0.64rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
-
-.eq-l {
-  font-family: var(--f-display);
-  font-size: clamp(1.5rem, 1.1rem + 1.4vw, 2.5rem);
-  font-weight: 360;
-  letter-spacing: -0.03em;
-  line-height: 1;
-}
-
-.eq-x {
-  position: absolute;
-  left: 12px;
-  right: 12px;
-  top: 58%;
-  height: 2px;
-  border-radius: 2px;
-  background: var(--bad);
-  transform: scaleX(0) rotate(-4deg);
-  transform-origin: left;
-  transition: transform 0.4s var(--ease);
-}
-
-.eq-t[aria-pressed='false'] {
-  border-style: dashed;
-  background: transparent;
-  color: var(--ink-3);
-}
-
-.eq-t[aria-pressed='false'] .eq-k {
-  color: var(--ink-3);
-}
-
-.eq-t[aria-pressed='false'] .eq-x {
-  transform: scaleX(1) rotate(-4deg);
-}
-
-.eq-op {
-  color: var(--ink-3);
-  font-family: var(--f-display);
-  font-size: clamp(1.5rem, 1.1rem + 1.4vw, 2.5rem);
-  font-weight: 300;
-}
-
-.eq-out {
-  padding: 10px 18px 12px;
-  border-radius: 16px;
-  background: var(--accent);
-  color: var(--on-accent);
-  font-family: var(--f-display);
-  font-size: clamp(1.5rem, 1.1rem + 1.4vw, 2.5rem);
-  font-style: italic;
-  font-weight: 340;
-  letter-spacing: -0.03em;
-  line-height: 1;
-  transition: background 0.3s;
-}
-
-.eq.is-broken .eq-out {
-  background: var(--bad);
-}
-
-.eq-why {
-  max-width: 78ch;
-  margin-top: 16px;
-  color: var(--ink-2);
-}
-
-/* Git graph: agents branch off, my gate merges back into main. */
 .gf {
   position: relative;
 }
@@ -2218,25 +2077,6 @@ html.js .rv-panel + .rv-panel {
 
 .rv-out--ok span {
   color: var(--ok);
-}
-
-.sec--ai .tooling {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0;
-  margin-top: 56px;
-  border-top: 1px solid var(--rule);
-}
-
-.sec--ai .tooling li {
-  margin: 0;
-  padding: 22px 24px 0 0;
-  border: 0;
-}
-
-.sec--ai .tooling li + li {
-  padding-left: 24px;
-  border-left: 1px solid var(--rule);
 }
 
 .ai-tools {
@@ -2844,7 +2684,6 @@ html.js .rv-panel + .rv-panel {
 
   .about-cols,
   .hero-cols,
-  .ai-sub,
   .rec-role,
   .contact-grid {
     grid-template-columns: 1fr;
@@ -2945,17 +2784,6 @@ html.js .rv-panel + .rv-panel {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .sec--ai .tooling {
-    grid-template-columns: 1fr;
-  }
-
-  .sec--ai .tooling li,
-  .sec--ai .tooling li + li {
-    padding: 18px 0;
-    border-left: 0;
-    border-bottom: 1px solid var(--rule);
-  }
-
   .certs-row {
     grid-template-columns: 1fr;
   }
@@ -3007,20 +2835,6 @@ html.js .rv-panel + .rv-panel {
 
   .hero-pipe li + li::before {
     width: 10px;
-  }
-
-  .eq-line {
-    gap: 8px;
-  }
-
-  .eq-t,
-  .eq-out {
-    padding: 8px 14px 10px;
-  }
-
-  .eq-op--eq {
-    flex-basis: 100%;
-    line-height: 0.6;
   }
 
   .rv-l {
@@ -3086,8 +2900,7 @@ html.js .rv-panel + .rv-panel {
   .rail-t,
   .tt-core,
   .tt-bite,
-  .tt-rays,
-  .eq-x {
+  .tt-rays {
     transition: none !important;
   }
 }

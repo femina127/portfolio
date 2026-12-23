@@ -38,9 +38,8 @@ Both servers listen on `127.0.0.1` only, so they aren't exposed to your network.
 | 00 Request | `/` | The request line, the name rendered the way a browser paints it (a JSON field types in, letters fly into layout boxes, paint fills them), the claim with a four-number track record (`stats` in `profile.js`), "See the work" and "Résumé", and the response headers: role, stack, what she builds, clients, current work |
 | 01 The whole request | `/stack` | "One engineer, the whole request." The section pins; a request packet drops through six layers (interface, API, integrations, data, AI, ship), lighting each layer and its skills, then the response travels back up with `200 OK` |
 | 02 Selected work | `/work` | A pinned horizontal run of five cards plus "Also shipped" (smaller projects; a live site is linked from its name), all the same size. Each card is a short pitch (name, one line, its strongest fact, stack, "Read the case study") beside a console that acts out the failure that system was built to survive. Below 1024px the cards stack |
-| 03 AI × Engineering | `/ai` | The equation (Judgement + Engineering + AI = software that holds; switch a term off) and the git graph of how a feature ships: agents branch, she merges |
-| 04 Path | `/path` | The career as a rising staircase, 2023 → now, then a facts row (`experience.meta`: role, education, hackathons) and certifications (grouped by issuer: Anthropic Academy and Codebasics, each with a verify link) |
-| 05 Contact | `/contact` | "Let's build it right.", contact channels, the three "built before" cases, and the footer |
+| 03 Path | `/path` | The career as a rising staircase, 2023 → now (the 2026 step links to how the School ERP is built with AI agents: `more` on a `path` entry in `sections.js`), then a facts row (`experience.meta`: role, education, hackathons) and certifications (grouped by issuer: Anthropic Academy and Codebasics, each with a verify link) |
+| 04 Contact | `/contact` | "Let's build it right.", contact channels, the three "built before" cases, and the footer |
 
 ### Case studies (`/projects/<id>/`)
 
@@ -53,6 +52,7 @@ One page per project: `desiticketwala`, `school-erp`, `codexp`, `servify`, `pack
 | Try to break it | The failure it was designed to survive. It plays when you arrive; "inject failure" replays it |
 | How it works | The architecture diagram with its narrated flow player |
 | What I owned | Contributions and what changed because of them |
+| How it was built | School ERP only: the AI-assisted delivery workflow as a git graph (“agents branch, I merge”), six steps from spec to hand-off, each with the human call, the agents' part and the proof; then the tools in daily use. Content: `pipeline` and `builtWith` in `ai.js` |
 | Hard calls / Where the model stops | Questions the system had to answer; for AI products, the trust boundary read as a code review (a diff from model to code) |
 | Decisions | The design decisions, numbered |
 | Screens | Screenshots, when there are any (Servify) |
@@ -76,7 +76,7 @@ All text lives in `src/content/`. You shouldn't need to touch the templates.
 | `profile.js` | Name, intro, "currently" line, **contact channels**, résumé path, and the 30-second summary (`tldr`: who, best at, the four proof tiles with the fact each one leads with, core stack) |
 | `work.js` | The five projects: one-liner, problem, facts, ownership, impact, challenges, decisions, diagram and narrated flow, screenshots; `moreWork` for "Also shipped" |
 | `sections.js` | About (with the "What if…?" failure for each project), the six stack layers, the career path, experience (with `meta`, the facts row under the path) and certifications (`workflow.certifications`: groups of `{ issuer, items }`; Codebasics links are `https://codebasics.io/certificate/<CB number on the PDF>`), and the contact pitch (`contactPitch`: the lead and the three "built before" lines, each pointing at its case study) |
-| `ai.js` | The AI chapter: statement, trust boundaries (the diffs on AI case studies), the delivery pipeline and its agents, and the equation |
+| `ai.js` | Trust boundaries (the diffs on AI case studies) and the School ERP's delivery pipeline with its agents and intro line (`builtWith`), shown in that case study's "How it was built" |
 
 Which fact a home card leads with is set in `HOOK_FACT` in `src/render/home.js`; the card order is `WORK_ORDER` there.
 
@@ -144,7 +144,7 @@ portfolio/
     ├── content/          # all copy and data (edit these)
     ├── render/
     │   ├── site.js       # entry: renders a page by name ('home', '404' or a project id)
-    │   ├── home.js       # the home page: hero, stack, work run, AI × Engineering, path, contact, footer
+    │   ├── home.js       # the home page: hero, stack, work run, path, contact, footer
     │   ├── project.js    # a case-study page
     │   ├── notfound.js   # the 404 page
     │   ├── parts.js      # shared: header, 30-second summary, lightbox, JSON-LD
@@ -162,7 +162,7 @@ portfolio/
     └── js/
         ├── main.js       # entry: starts each module independently
         ├── loader.js     # the loading screen; pageReady resolves when it lifts
-        ├── site.js       # home motion: hero, stack, work run and incidents, rail, headings, equation, git graph, path, contact, footer
+        ├── site.js       # home motion: hero, stack, work run and incidents, rail, headings, path, contact, footer
         ├── replay.js     # entrances that play whenever a block comes into view, either direction
         ├── project.js    # case-study motion
         ├── notfound.js   # 404: the requested path, real request timings, "did you mean"
@@ -199,9 +199,8 @@ GSAP drives everything. There are two kinds of motion, and both work in either s
 - **Stack (≥1024px, when the tower fits the screen):** the section pins; the packet drops layer by layer, each layer filling and its skills lighting up, then the response climbs back. Otherwise each layer lights as it comes into view.
 - **Work run (≥1024px):** the section pins and vertical scroll moves the cards sideways. Each card tilts in (no scaling, so every card reads at the same size). The first card's console plays as the section arrives; every other card's plays when the run carries it past the middle of the screen, rewinds when it leaves and plays again when you come back. Leaving the whole section resets the cards; that reset's end is counted from the pin's end, otherwise it fires mid-run. "Replay" plays it again on demand.
 - **Headings:** each headline rises word by word out of masks.
-- **AI × Engineering:** the equation's terms rise in; the git graph draws step by step, and the selected step follows the scroll.
 - **Path:** each step's riser and tread draw in turn, so the staircase climbs (step by step on phones).
-- **Case studies:** the title sets letter by letter, the stack slice loops a request, facts resolve out of noise, the problem is read word by word, the failure plays on arrival, lists rise in from whichever side they arrive (and sink out the side they leave), the trust boundary draws and its diff applies line by line.
+- **Case studies:** the School ERP's git graph draws step by step and the selected step follows the scroll (or the one you point at); the title sets letter by letter, the stack slice loops a request, facts resolve out of noise, the problem is read word by word, the failure plays on arrival, lists rise in from whichever side they arrive (and sink out the side they leave), the trust boundary draws and its diff applies line by line.
 - **Contact and footer:** the headline reveals letter by letter and the three "built before" cases slide in and draw their project colour. In the footer the trace line draws and `200 OK` fills from the left as you scroll (scrubbed, so it empties again going back up); at the very bottom the line switches from "receiving…" to "request complete".
 - **Trace rail:** each span's bar fills while its section is read. The last span completes at the very bottom of the page (it could never reach the usual end line).
 - **Theme switch:** a circle reveal from the button (View Transitions API), with an instant swap as fallback.
